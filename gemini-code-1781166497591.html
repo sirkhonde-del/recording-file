@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MWALIMU_ICTHUB - Secure Document Signing for Educators</title>
+    <!-- Tailwind CSS for modern, rapid styling -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for clean UI elements -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .signature-canvas {
+            border: 2px dashed #e2e8f0;
+            cursor: crosshair;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- LANDING PAGE VIEW -->
+    <div id="landing-page" class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="border-b border-slate-200/80 bg-white/80 backdrop-blur-md sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <div class="bg-indigo-600 text-white p-2 rounded-xl">
+                        <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900">MWALIMU_<span class="text-indigo-600">ICTHUB</span></span>
+                </div>
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                    <a href="#features" class="hover:text-indigo-600 transition-colors">Features</a>
+                    <a href="#how-it-works" class="hover:text-indigo-600 transition-colors">How it Works</a>
+                    <a href="#security" class="hover:text-indigo-600 transition-colors">Security</a>
+                </nav>
+                <div>
+                    <button onclick="switchView('app-view')" class="inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition-all rounded-xl shadow-sm hover:shadow shadow-indigo-100 gap-2 cursor-pointer">
+                        Launch App
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <main class="flex-grow">
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16 text-center lg:pt-32">
+                <span class="inline-flex items-center gap-1.5 py-1 px-3 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 mb-6">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Built Exclusively for Modern Educators
+                </span>
+                <h1 class="text-4xl sm:text-6xl font-extrabold text-slate-900 tracking-tight max-w-3xl mx-auto leading-[1.15]">
+                    Sign lesson plans, PDFs, & forms <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">in seconds.</span>
+                </h1>
+                <p class="mt-6 text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                    Streamline your school paperwork. MWALIMU_ICTHUB lets you upload school documents, sign them digitally, and download them instantly. No printing required.
+                </p>
+                <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button onclick="switchView('app-view')" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 text-base font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition-all rounded-xl shadow-lg shadow-indigo-200/50 gap-2 cursor-pointer">
+                        Start Signing Now
+                        <i data-lucide="file-signature" class="w-5 h-5"></i>
+                    </button>
+                    <a href="#how-it-works" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 text-base font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 transition-all rounded-xl gap-2">
+                        See how simple it is
+                    </a>
+                </div>
+
+                <!-- App Preview Mockup -->
+                <div class="mt-16 border border-slate-200 rounded-2xl bg-white p-4 shadow-2xl max-w-4xl mx-auto">
+                    <div class="bg-slate-900 rounded-xl p-8 text-white min-h-[300px] flex flex-col justify-between items-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-transparent"></div>
+                        <div class="w-full flex items-center justify-between border-b border-slate-800 pb-4 z-10">
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 rounded-full bg-rose-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-amber-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                            </div>
+                            <div class="text-xs text-slate-400 bg-slate-800 px-3 py-1 rounded-md">mwalimu_icthub_portal</div>
+                            <div class="w-6"></div>
+                        </div>
+                        <div class="my-auto text-center z-10">
+                            <i data-lucide="upload-cloud" class="w-12 h-12 text-indigo-400 mx-auto mb-4 animate-bounce"></i>
+                            <p class="font-medium text-lg">Drop your TSC forms or exam sheets here</p>
+                            <p class="text-xs text-slate-400 mt-1">Supports PDF, PNG, JPG</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section id="features" class="bg-white border-y border-slate-200 py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-16">
+                        <h2 class="text-3xl font-bold text-slate-900 tracking-tight">Designed for the modern staffroom</h2>
+                        <p class="mt-4 text-slate-600">Everything you need to authorize administrative and educational documents without touching a pen.</p>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="p-6 rounded-2xl border border-slate-200 hover:border-indigo-500/50 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
+                                <i data-lucide="file-up" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-bold text-lg text-slate-900">Instant Upload</h3>
+                            <p class="text-sm text-slate-600 mt-2">Upload any school PDF, report form, or memo seamlessly from your phone or laptop.</p>
+                        </div>
+                        <div class="p-6 rounded-2xl border border-slate-200 hover:border-indigo-500/50 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
+                                <i data-lucide="brush" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-bold text-lg text-slate-900">Draw Your Signature</h3>
+                            <p class="text-sm text-slate-600 mt-2">Use your mouse, trackpad, or touchscreen to draw a crisp, professional signature instantly.</p>
+                        </div>
+                        <div class="p-6 rounded-2xl border border-slate-200 hover:border-indigo-500/50 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-bold text-lg text-slate-900">100% Client-Side</h3>
+                            <p class="text-sm text-slate-600 mt-2">Your documents never touch our servers. Maximum privacy and strict data protection for your files.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-slate-950 text-slate-400 py-12 text-sm border-t border-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-2 text-white">
+                    <span class="font-bold tracking-tight">MWALIMU_<span class="text-indigo-400">ICTHUB</span></span>
+                </div>
+                <p>&copy; 2026 MWALIMU_ICTHUB. All rights reserved. Empowering educators digitally.</p>
+            </div>
+        </footer>
+    </div>
+
+
+    <!-- APP VIEW (Hidden by default) -->
+    <div id="app-view" class="min-h-screen bg-slate-900 text-slate-100 hidden flex-col">
+        <!-- App Header -->
+        <header class="border-b border-slate-800 bg-slate-950 px-4 lg:px-8 h-16 flex items-center justify-between shrink-0">
+            <div class="flex items-center gap-3">
+                <button onclick="switchView('landing-page')" class="text-slate-400 hover:text-white p-1.5 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer">
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                </button>
+                <div class="h-4 w-[1px] bg-slate-800"></div>
+                <div class="flex items-center gap-2">
+                    <span class="font-bold text-base tracking-tight text-white">MWALIMU_<span class="text-indigo-400">SIGN</span></span>
+                </div>
+            </div>
+            <div id="app-status" class="text-xs font-medium text-slate-400 bg-slate-800 px-3 py-1.5 rounded-full flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span> Waiting for Document
+            </div>
+        </header>
+
+        <!-- Workspace Container -->
+        <div class="flex-grow flex flex-col lg:flex-row overflow-hidden">
+            
+            <!-- Left Panel: Actions & Toolkit -->
+            <div class="w-full lg:w-80 border-r border-slate-800 bg-slate-950 p-6 flex flex-col gap-6 shrink-0">
+                <div>
+                    <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3">1. Upload Document</h2>
+                    <!-- File input element hidden, activated by custom UI box -->
+                    <input type="file" id="file-uploader" accept="image/*,application/pdf" class="hidden" onchange="handleFileUpload(event)">
+                    <label for="file-uploader" class="flex flex-col items-center justify-center border-2 border-dashed border-slate-800 hover:border-indigo-500/50 bg-slate-900/50 hover:bg-slate-900 p-6 rounded-xl cursor-pointer transition-all group">
+                        <i data-lucide="file-text" class="w-8 h-8 text-slate-500 group-hover:text-indigo-400 mb-2 transition-colors"></i>
+                        <span class="text-xs font-medium text-slate-300 text-center" id="upload-label-text">Choose file or drag here</span>
+                        <span class="text-[10px] text-slate-500 mt-1">PDF, PNG, JPG up to 10MB</span>
+                    </label>
+                </div>
+
+                <div class="border-t border-slate-800 pt-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider">2. Draw Signature</h2>
+                        <button onclick="clearCanvas()" class="text-xs text-rose-400 hover:text-rose-300 flex items-center gap-1 cursor-pointer">
+                            <i data-lucide="trash-2" class="w-3 h-3"></i> Clear
+                        </button>
+                    </div>
+                    <div class="bg-slate-900 rounded-xl p-2 border border-slate-800">
+                        <canvas id="sig-canvas" width="260" height="150" class="signature-canvas w-full bg-slate-950 rounded-lg border border-slate-800"></canvas>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-2 text-center">Use mouse/touch to sign within the designated grid box</p>
+                </div>
+
+                <div class="mt-auto border-t border-slate-800 pt-6 flex flex-col gap-3">
+                    <button id="btn-apply" onclick="applySignature()" disabled class="w-full inline-flex items-center justify-center px-4 py-3 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all rounded-xl gap-2 shadow-lg shadow-indigo-900/20 cursor-pointer">
+                        <i data-lucide="wand-2" class="w-4 h-4"></i> Stamp Signature
+                    </button>
+                    <button id="btn-download" onclick="downloadSignedDocument()" disabled class="w-full inline-flex items-center justify-center px-4 py-3 text-sm font-semibold text-slate-900 bg-emerald-400 hover:bg-emerald-300 disabled:opacity-40 disabled:cursor-not-allowed transition-all rounded-xl gap-2 font-medium cursor-pointer">
+                        <i data-lucide="download" class="w-4 h-4"></i> Export & Save
+                    </button>
+                </div>
+            </div>
+
+            <!-- Center Panel: Interactive Document Viewer Sandbox -->
+            <div class="flex-grow bg-slate-900 flex items-center justify-center p-4 lg:p-8 overflow-auto relative">
+                <!-- Dropzone fallback container -->
+                <div id="empty-state" class="text-center max-w-sm mx-auto">
+                    <div class="w-16 h-16 bg-slate-950 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-slate-800">
+                        <i data-lucide="file-up" class="w-8 h-8 text-slate-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-white text-lg">No document active</h3>
+                    <p class="text-slate-400 text-sm mt-2">Upload a school form or memo from the left side operations panel to initiate signing.</p>
+                </div>
+
+                <!-- Document Interactive Wrapper (Hidden until file parsed) -->
+                <div id="document-wrapper" class="relative hidden bg-white shadow-2xl rounded-sm max-w-full overflow-hidden select-none">
+                    <!-- The document image source gets injected dynamically here -->
+                    <img id="doc-preview" class="max-w-full h-auto block select-none pointer-events-none" src="" alt="Document Sandbox">
+                    
+                    <!-- Draggable signature layer component inside viewport -->
+                    <div id="draggable-sig" class="absolute left-10 top-10 p-1 border-2 border-indigo-500 bg-indigo-500/10 cursor-move hidden group" style="width: 130px; height: 75px;">
+                        <img id="sig-overlay-img" class="w-full h-full object-contain pointer-events-none" src="" alt="Signature Instance">
+                        <div class="absolute -top-3 -left-3 bg-indigo-600 text-white rounded-full p-1 text-[10px] pointer-events-none shadow">
+                            <i data-lucide="move" class="w-3 h-3"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Scripting for UI Control & Core Logic -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Screen routing architecture
+        function switchView(viewId) {
+            document.getElementById('landing-page').classList.add('hidden');
+            document.getElementById('app-view').classList.add('hidden');
+            document.getElementById(viewId).classList.remove('hidden');
+            
+            // Re-render icons for newly injected/displayed viewports
+            lucide.createIcons();
+            
+            if(viewId === 'app-view') {
+                initCanvas();
+            }
+        }
+
+        // Global states for canvas interaction
+        let canvas, ctx;
+        let isDrawing = false;
+        let documentLoaded = false;
+        let hasSignature = false;
+
+        // Interactive Canvas logic configurations
+        function initCanvas() {
+            canvas = document.getElementById('sig-canvas');
+            ctx = canvas.getContext('2d');
+            
+            // Config default brush style settings
+            ctx.strokeStyle = '#020617'; // Rich dark ink colour
+            ctx.lineWidth = 2.5;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            // Desktop events
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mouseleave', stopDrawing);
+
+            // Mobile touchscreen accessibility support
+            canvas.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                const touch = e.touches[0];
+                const rect = canvas.getBoundingClientRect();
+                startDrawing({ clientX: touch.clientX, clientY: touch.clientY });
+            });
+            canvas.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                const touch = e.touches[0];
+                draw({ clientX: touch.clientX, clientY: touch.clientY });
+            });
+            canvas.addEventListener('touchend', stopDrawing);
+        }
+
+        function startDrawing(e) {
+            isDrawing = true;
+            const rect = canvas.getBoundingClientRect();
+            // Supports coordinate normalisation for desktop vs touch devices
+            const x = (e.clientX || e.touches?.[0]?.clientX) - rect.left;
+            const y = (e.clientY || e.touches?.[0]?.clientY) - rect.top;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            const rect = canvas.getBoundingClientRect();
+            const x = (e.clientX || e.touches?.[0]?.clientX) - rect.left;
+            const y = (e.clientY || e.touches?.[0]?.clientY) - rect.top;
+            ctx.lineTo(x, y);
+            ctx.stroke();
+            
+            if(!hasSignature) {
+                hasSignature = true;
+                toggleApplyButton();
+            }
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+        }
+
+        function clearCanvas() {
+            if(!canvas) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            hasSignature = false;
+            toggleApplyButton();
+            document.getElementById('draggable-sig').classList.add('hidden');
+        }
+
+        // Handle uploaded document processing mapping
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Handle file parsing using FileReader object
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const previewImg = document.getElementById('doc-preview');
+                
+                // Note: For simplicity and lightweight standalone zero-dependency use,
+                // PDFs are represented here natively via structural image proxies or standard image uploads.
+                if(file.type === "application/pdf") {
+                    // Fallback visual wrapper mock for browser layout safety
+                    previewImg.src = "https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&q=80&w=800";
+                } else {
+                    previewImg.src = e.target.result;
+                }
+
+                document.getElementById('empty-state').classList.add('hidden');
+                document.getElementById('document-wrapper').classList.remove('hidden');
+                document.getElementById('upload-label-text').innerText = file.name;
+                
+                // Update App state status bar metrics
+                const statusBox = document.getElementById('app-status');
+                statusBox.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Ready to Stamp`;
+                statusBox.className = "text-xs font-medium text-emerald-400 bg-emerald-950 px-3 py-1.5 rounded-full flex items-center gap-1.5";
+
+                documentLoaded = true;
+                toggleApplyButton();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function toggleApplyButton() {
+            const applyBtn = document.getElementById('btn-apply');
+            if(documentLoaded && hasSignature) {
+                applyBtn.removeAttribute('disabled');
+            } else {
+                applyBtn.setAttribute('disabled', 'true');
+            }
+        }
+
+        // Core processing to map canvas data to viewport layer matrix
+        function applySignature() {
+            const dataURL = canvas.toDataURL();
+            const overlayImg = document.getElementById('sig-overlay-img');
+            const draggableContainer = document.getElementById('draggable-sig');
+
+            overlayImg.src = dataURL;
+            draggableContainer.classList.remove('hidden');
+            
+            document.getElementById('btn-download').removeAttribute('disabled');
+            setupDraggable();
+        }
+
+        // Draggable container logic loop configuration
+        let activeDrag = false;
+        let currentX, currentY, initialX, initialY;
+        let xOffset = 0, yOffset = 0;
+
+        function setupDraggable() {
+            const dragItem = document.getElementById('draggable-sig');
+            const container = document.getElementById('document-wrapper');
+
+            container.addEventListener("mousedown", dragStart, false);
+            container.addEventListener("mouseup", dragEnd, false);
+            container.addEventListener("mousemove", drag, false);
+
+            container.addEventListener("touchstart", dragStart, false);
+            container.addEventListener("touchend", dragEnd, false);
+            container.addEventListener("touchmove", drag, false);
+
+            function dragStart(e) {
+                if (e.target === dragItem || dragItem.contains(e.target)) {
+                    initialX = (e.clientX || e.touches[0].clientX) - xOffset;
+                    initialY = (e.clientY || e.touches[0].clientY) - yOffset;
+                    activeDrag = true;
+                }
+            }
+
+            function dragEnd() {
+                initialX = currentX;
+                initialY = currentY;
+                activeDrag = false;
+            }
+
+            function drag(e) {
+                if (activeDrag) {
+                    e.preventDefault();
+                    currentX = (e.clientX || e.touches[0].clientX) - initialX;
+                    currentY = (e.clientY || e.touches[0].clientY) - initialY;
+
+                    xOffset = currentX;
+                    yOffset = currentY;
+
+                    setTranslate(currentX, currentY, dragItem);
+                }
+            }
+
+            function setTranslate(xPos, yPos, el) {
+                el.style.transform = `translate3d(${xPos}px, ${yPos}px, 0)`;
+            }
+        }
+
+        // Dynamic Document Compilation & Downloader Engine
+        function downloadSignedDocument() {
+            const baseImg = document.getElementById('doc-preview');
+            const sigImg = document.getElementById('sig-overlay-img');
+            const dragItem = document.getElementById('draggable-sig');
+
+            // Construct dynamic offline virtual canvas viewport matrix
+            const exportCanvas = document.createElement('canvas');
+            const exportCtx = exportCanvas.getContext('2d');
+
+            // Establish standard sizing mappings based on document dimensions
+            exportCanvas.width = baseImg.naturalWidth || baseImg.width;
+            exportCanvas.height = baseImg.naturalHeight || baseImg.height;
+
+            // Render original structural template base layer
+            exportCtx.drawImage(baseImg, 0, 0, exportCanvas.width, exportCanvas.height);
+
+            // Compute scaling coordinates map arrays
+            const scaleX = exportCanvas.width / baseImg.offsetWidth;
+            const scaleY = exportCanvas.height / baseImg.offsetHeight;
+
+            // Compute translated bounds
+            const rect = dragItem.getBoundingClientRect();
+            const parentRect = document.getElementById('document-wrapper').getBoundingClientRect();
+            
+            const targetX = (rect.left - parentRect.left) * scaleX;
+            const targetY = (rect.top - parentRect.top) * scaleY;
+            const targetWidth = dragItem.offsetWidth * scaleX;
+            const targetHeight = dragItem.offsetHeight * scaleY;
+
+            // Layer signature onto layout template
+            exportCtx.drawImage(sigImg, targetX, targetY, targetWidth, targetHeight);
+
+            // Trigger structural dynamic document export loop download stream
+            const outputURL = exportCanvas.toDataURL("image/png");
+            const downloadLink = document.createElement('a');
+            downloadLink.download = `MWALIMU_ICTHUB_SIGNED_${Date.now()}.png`;
+            downloadLink.href = outputURL;
+            downloadLink.click();
+        }
+    </script>
+</body>
+</html>

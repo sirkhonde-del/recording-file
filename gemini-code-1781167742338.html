@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mwalimu Khonde TechSite - Pro Rate Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50 py-4">
+        <div class="container mx-auto px-4 max-w-5xl flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-center sm:text-left">
+                <h1 class="text-2xl font-bold bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    Mwalimu Khonde TechSite
+                </h1>
+                <p class="text-xs text-slate-400 font-medium tracking-wide uppercase mt-0.5">Content Rate Engine v2.0</p>
+            </div>
+            <div class="flex items-center gap-2 bg-slate-800/60 px-3 py-1.5 rounded-full border border-slate-700 text-xs text-slate-300">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Responsive Architecture Active
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 max-w-5xl flex-grow">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+            
+            <div class="lg:col-span-2 space-y-6">
+                
+                <div class="bg-slate-800/50 border border-slate-700/60 p-6 rounded-2xl backdrop-blur-sm">
+                    <div class="flex items-start gap-3 mb-4">
+                        <div class="p-2 bg-indigo-500/10 rounded-lg text-indigo-400 font-bold text-sm">01</div>
+                        <div>
+                            <h2 class="text-lg font-semibold text-white">Dynamic Standard Baselines</h2>
+                            <p class="text-xs text-slate-400">Select a platform to instantly pull active industry standard market baselines.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-3 gap-3">
+                        <label class="group relative flex flex-col items-center justify-center p-4 bg-slate-800 border-2 border-slate-700 rounded-xl cursor-pointer transition-all duration-200 hover:border-indigo-500/50 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-950/40">
+                            <input type="radio" name="platform" value="ig_fb" checked class="sr-only" onchange="applyDynamicBaselines()">
+                            <span class="text-xs font-semibold tracking-wide uppercase text-slate-400 group-has-[:checked]:text-indigo-400">IG / FB</span>
+                        </label>
+                        <label class="group relative flex flex-col items-center justify-center p-4 bg-slate-800 border-2 border-slate-700 rounded-xl cursor-pointer transition-all duration-200 hover:border-purple-500/50 has-[:checked]:border-purple-500 has-[:checked]:bg-purple-950/40">
+                            <input type="radio" name="platform" value="tiktok" class="sr-only" onchange="applyDynamicBaselines()">
+                            <span class="text-xs font-semibold tracking-wide uppercase text-slate-400 group-has-[:checked]:text-purple-400">TikTok</span>
+                        </label>
+                        <label class="group relative flex flex-col items-center justify-center p-4 bg-slate-800 border-2 border-slate-700 rounded-xl cursor-pointer transition-all duration-200 hover:border-rose-500/50 has-[:checked]:border-rose-500 has-[:checked]:bg-rose-950/40">
+                            <input type="radio" name="platform" value="youtube" class="sr-only" onchange="applyDynamicBaselines()">
+                            <span class="text-xs font-semibold tracking-wide uppercase text-slate-400 group-has-[:checked]:text-rose-400">YouTube</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 border border-slate-700/60 p-6 rounded-2xl backdrop-blur-sm">
+                    <div class="flex items-start gap-3 mb-4">
+                        <div class="p-2 bg-purple-500/10 rounded-lg text-purple-400 font-bold text-sm">02</div>
+                        <div>
+                            <h2 class="text-lg font-semibold text-white">Fully Customizable Fields</h2>
+                            <p class="text-xs text-slate-400">Modify both quantities and base rate constants in real-time to match your precise valuation tier.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div id="imageRow" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center bg-slate-900/60 p-4 rounded-xl border border-slate-800 transition-opacity">
+                            <div class="sm:col-span-4">
+                                <span class="text-sm font-medium text-slate-200 block">Static Images / Posts</span>
+                                <span class="text-[10px] text-slate-500 block" id="imageNote">Carousels, Graphics</span>
+                            </div>
+                            <div class="sm:col-span-4 flex items-center bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5">
+                                <label class="text-xs text-slate-500 pr-2 uppercase font-semibold">Qty</label>
+                                <input type="number" id="qty_images" value="0" min="0" class="w-full bg-transparent text-right font-semibold outline-none text-white" oninput="calculateRateCard()">
+                            </div>
+                            <div class="sm:col-span-4 flex items-center bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5">
+                                <label class="text-xs text-slate-500 pr-2 uppercase font-semibold">Rate ($)</label>
+                                <input type="number" id="rate_images" class="w-full bg-transparent text-right font-semibold outline-none text-emerald-400" oninput="calculateRateCard()">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                            <div class="sm:col-span-4">
+                                <span class="text-sm font-medium text-slate-200 block">Short Video Content</span>
+                                <span class="text-[10px] text-slate-500 block">Reels, Shorts, TikToks</span>
+                            </div>
+                            <div class="sm:col-span-4 flex items-center bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5">
+                                <label class="text-xs text-slate-500 pr-2 uppercase font-semibold">Qty</label>
+                                <input type="number" id="qty_shorts" value="0" min="0" class="w-full bg-transparent text-right font-semibold outline-none text-white" oninput="calculateRateCard()">
+                            </div>
+                            <div class="sm:col-span-4 flex items-center bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5">
+                                <label class="text-xs text-slate-500 pr-2 uppercase font-semibold">Rate ($)</label>
+                                <input type="number" id="rate_shorts" class="w-full bg-transparent text-right font-semibold outline-none text-emerald-400" oninput="calculateRateCard()">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                            <div class="sm:col-span-4">
+                                <span class="text-sm font-medium text-slate-200 block">Long Video Content</span>
+                                <span class="text-[10px] text-slate-500 block">Integrated / Dedicated VOD</span>
+                            </div>
+                            <div class="sm:col-span-4 flex items-center bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5">
+                                <label class="text-xs text-slate-500 pr-2 uppercase font-semibold">Qty</label>
+                                <input type="number" id="qty_long" value="0" min="0" class="w-full bg-transparent text-right font-semibold outline-none text-white" oninput="calculateRateCard()">
+                            </div>
+                            <div class="sm:col-span-4 flex items-center bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5">
+                                <label class="text-xs text-slate-500 pr-2 uppercase font-semibold">Rate ($)</label>
+                                <input type="number" id="rate_long" class="w-full bg-transparent text-right font-semibold outline-none text-emerald-400" oninput="calculateRateCard()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 border border-slate-700/60 p-6 rounded-2xl backdrop-blur-sm">
+                    <div class="flex items-start gap-3 mb-4">
+                        <div class="p-2 bg-pink-500/10 rounded-lg text-pink-400 font-bold text-sm">03</div>
+                        <div>
+                            <h2 class="text-lg font-semibold text-white">Add-on Modifiers</h2>
+                            <p class="text-xs text-slate-400">Layer on premium structural fees calculated on top of standard volume deliverables.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <label class="flex items-start gap-3 bg-slate-900/40 p-4 rounded-xl border border-slate-800/80 cursor-pointer select-none hover:border-slate-700 transition">
+                            <input type="checkbox" id="mod_usage" class="mt-1 accent-indigo-500 rounded text-indigo-600 h-4 w-4 bg-slate-800 border-slate-700" onchange="calculateRateCard()">
+                            <div>
+                                <span class="text-sm font-semibold text-slate-200 block">Commercial Usage Rights</span>
+                                <span class="text-xs text-slate-400 block mt-0.5">Grants distribution and ad-use licensing (+20%)</span>
+                            </div>
+                        </label>
+                        
+                        <label class="flex items-start gap-3 bg-slate-900/40 p-4 rounded-xl border border-slate-800/80 cursor-pointer select-none hover:border-slate-700 transition">
+                            <input type="checkbox" id="mod_rush" class="mt-1 accent-indigo-500 rounded text-indigo-600 h-4 w-4 bg-slate-800 border-slate-700" onchange="calculateRateCard()">
+                            <div>
+                                <span class="text-sm font-semibold text-slate-200 block">Rush Priority Turnaround</span>
+                                <span class="text-xs text-slate-400 block mt-0.5">Execution finalized in under 48 hours (+25%)</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="bg-gradient-to-b from-slate-850 to-slate-900 border border-indigo-500/30 shadow-2xl p-6 rounded-2xl lg:sticky lg:top-24 space-y-6">
+                <div>
+                    <h3 class="text-md font-bold text-slate-200 uppercase tracking-wider mb-4 text-center lg:text-left border-b border-slate-800 pb-3">
+                        Live Quote Summary
+                    </h3>
+                    
+                    <div class="space-y-3.5 text-sm">
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400">Target Profile:</span>
+                            <span id="summaryPlatform" class="font-bold text-indigo-400 bg-indigo-950/60 px-2.5 py-0.5 rounded border border-indigo-900/60 text-xs">-</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400">Deliverables Base Subtotal:</span>
+                            <span id="summarySubtotal" class="font-semibold text-slate-200">$0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400">Modifier Surcharges:</span>
+                            <span id="summaryModifiers" class="font-semibold text-pink-400">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t border-slate-800/80">
+                    <div class="text-slate-400 text-xs font-semibold uppercase tracking-widest text-center lg:text-left mb-1">Calculated Total Rate</div>
+                    <div id="summaryTotal" class="text-4xl sm:text-5xl font-black text-amber-400 text-center lg:text-left tracking-tight">$0.00</div>
+                </div>
+
+                <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800 text-[11px] text-slate-400 space-y-1">
+                    <p class="font-medium text-slate-300">💡 Pro Tip:</p>
+                    <p class="leading-relaxed">The active standard values represent a generalized anchor baseline. Tweak the numbers inside the customizable input blocks anytime to match exclusive client briefs.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="border-t border-slate-800 bg-slate-950/40 text-slate-500 text-center py-4 text-xs">
+        &copy; 2026 Mwalimu Khonde TechSite. All Rights Reserved.
+    </footer>
+
+    <script>
+        // Core Architecture: Preset Matrix mapped for Dynamic Baseline execution
+        const baselineDatabase = {
+            ig_fb: { image: 150, short: 250, long: 450 },
+            tiktok: { image: 0, short: 320, long: 550 }, // TikTok natively disables static images
+            youtube: { image: 120, short: 280, long: 650 } // Thumbnail/Community engine post
+        };
+
+        function applyDynamicBaselines() {
+            const platformSelector = document.querySelector('input[name="platform"]:checked').value;
+            const rates = baselineDatabase[platformSelector];
+
+            // Execution of Fully Customizable Field values based on dynamic choice
+            document.getElementById('rate_images').value = rates.image;
+            document.getElementById('rate_shorts').value = rates.short;
+            document.getElementById('rate_long').value = rates.long;
+
+            // UI System handling for TikTok static context exclusions
+            const imageContainer = document.getElementById('imageRow');
+            const qtyImagesInput = document.getElementById('qty_images');
+            const rateImagesInput = document.getElementById('rate_images');
+
+            if (rates.image === 0) {
+                imageContainer.style.opacity = '0.35';
+                qtyImagesInput.disabled = true;
+                qtyImagesInput.value = 0;
+                rateImagesInput.disabled = true;
+                document.getElementById('imageNote').innerText = "Not standard for TikTok";
+            } else {
+                imageContainer.style.opacity = '1';
+                qtyImagesInput.disabled = false;
+                rateImagesInput.disabled = false;
+                document.getElementById('imageNote').innerText = "Carousels, Graphics";
+            }
+
+            // Platform Summary Rendering Label updates
+            const labelMap = { ig_fb: 'Instagram / Facebook', tiktok: 'TikTok Network', youtube: 'YouTube Engine' };
+            document.getElementById('summaryPlatform').innerText = labelMap[platformSelector];
+
+            calculateRateCard();
+        }
+
+        function calculateRateCard() {
+            // Volume Field Captures
+            const qImg = parseInt(document.getElementById('qty_images').value) || 0;
+            const qSrt = parseInt(document.getElementById('qty_shorts').value) || 0;
+            const qLng = parseInt(document.getElementById('qty_long').value) || 0;
+
+            // User-Customized Rate Cost Input Captures
+            const rImg = parseFloat(document.getElementById('rate_images').value) || 0;
+            const rSrt = parseFloat(document.getElementById('rate_shorts').value) || 0;
+            const rLng = parseFloat(document.getElementById('rate_long').value) || 0;
+
+            // Compute basic subtotal calculation
+            let baseSubtotal = (qImg * rImg) + (qSrt * rSrt) + (qLng * rLng);
+            
+            // Loop and aggregate active structural add-on modifiers
+            let modifierWeight = 0;
+            if (document.getElementById('mod_usage').checked) modifierWeight += 0.20;
+            if (document.getElementById('mod_rush').checked) modifierWeight += 0.25;
+
+            let modifierSurcharges = baseSubtotal * modifierWeight;
+            let definitiveTotal = baseSubtotal + modifierSurcharges;
+
+            // Paint metrics safely to UI nodes
+            document.getElementById('summarySubtotal').innerText = `$${baseSubtotal.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            document.getElementById('summaryModifiers').innerText = `$${modifierSurcharges.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            document.getElementById('summaryTotal').innerText = `$${definitiveTotal.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+        }
+
+        // Run application orchestration at bootup
+        window.onload = function() {
+            applyDynamicBaselines();
+        };
+    </script>
+</body>
+</html>
